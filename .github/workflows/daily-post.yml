@@ -58,3 +58,12 @@ jobs:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
           CALLBACK_URL: ${{ secrets.CALLBACK_URL }}
         run: python main.py
+
+      - name: Upload thumbnail artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-thumbnails-${{ github.run_id }}
+          path: out/*.png
+          retention-days: 14
+          if-no-files-found: warn
